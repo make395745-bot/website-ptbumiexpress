@@ -5,164 +5,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="PT Bumi Express - Logistik & Pengiriman. Cepat, Aman, Tepat Waktu.">
 <title>PT Bumi Express | Logistik & Pengiriman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --biru:#0f5c8e;
-    --biru-tua:#0a3d61;
-    --biru-muda:#e8f2f9;
-    --oranye:#f28c28;
-    --oranye-tua:#d9741a;
-    --teks:#1f2933;
-    --abu:#f5f7fa;
+    --biru:#0b5ea8;
+    --biru-tua:#06294a;
+    --biru-muda:#eaf4fc;
+    --oranye:#ff8a1f;
+    --oranye-tua:#e8730a;
+    --teks:#17212b;
+    --muted:#5b6876;
+    --abu:#f4f7fb;
     --putih:#ffffff;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(6,41,74,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--teks);line-height:1.65;background:var(--putih)}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--teks);line-height:1.7;background:var(--putih);-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
-  .container{width:min(1140px,92%);margin:0 auto}
-  section{padding:70px 0}
+  ul{list-style:none}
+  .container{width:min(1180px,92%);margin:0 auto}
+  section{padding:96px 0;position:relative}
   .abu{background:var(--abu)}
-  h2.judul{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--biru-tua);margin-bottom:8px;text-align:center}
-  .subjudul{text-align:center;color:#55616d;max-width:600px;margin:0 auto 14px}
-  .garis{width:70px;height:4px;background:var(--oranye);border-radius:2px;margin:0 auto 36px}
-  h3{color:var(--biru-tua);margin-bottom:10px}
+  h1,h2,h3{color:var(--biru-tua);line-height:1.2;letter-spacing:-.01em}
+  h3{font-size:1.2rem;margin-bottom:10px;font-weight:700}
+
+  .section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+  .kicker{display:inline-block;color:var(--oranye-tua);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  .judul{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+  .section-head p{color:var(--muted);margin-top:14px}
 
   /* Top bar */
-  .topbar{background:var(--biru-tua);color:#dbe7f1;font-size:.85rem}
-  .topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0}
+  .topbar{background:var(--biru-tua);color:#cfe0ef;font-size:.85rem}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 0}
+  .topbar a{transition:color .2s}
   .topbar a:hover{color:#fff}
-  .topbar .kanan{display:flex;gap:18px;flex-wrap:wrap}
+  .topbar .kanan{display:flex;gap:20px;flex-wrap:wrap}
 
-  /* Header & navigasi */
-  header{position:sticky;top:0;z-index:100;background:var(--putih);box-shadow:0 2px 10px rgba(0,0,0,.08)}
-  .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(10,61,97,.08);transition:box-shadow .3s}
+  .site-header.scroll{box-shadow:0 10px 30px -18px rgba(6,41,74,.4)}
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand svg{width:46px;height:46px;flex-shrink:0}
-  .brand .nama{font-weight:800;color:var(--biru-tua);font-size:1.15rem;letter-spacing:.5px;line-height:1.1}
-  .brand .slogan{font-size:.72rem;color:var(--oranye);font-weight:600;letter-spacing:.4px}
-  nav ul{list-style:none;display:flex;gap:6px;align-items:center}
-  nav li{position:relative}
-  nav a.menu,nav button.menu{background:none;border:none;font:inherit;font-weight:600;color:var(--biru-tua);padding:10px 14px;border-radius:6px;cursor:pointer;display:block}
-  nav a.menu:hover,nav button.menu:hover{background:var(--biru-muda)}
-  .dropdown{display:none;position:absolute;top:100%;left:0;min-width:200px;background:var(--putih);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px;list-style:none}
-  .dropdown a{display:block;padding:9px 12px;border-radius:6px;font-size:.95rem}
-  .dropdown a:hover{background:var(--biru-muda)}
-  nav li:hover>.dropdown,nav li.buka>.dropdown{display:block}
-  .hamburger{display:none;background:none;border:none;font-size:1.8rem;color:var(--biru-tua);cursor:pointer}
+  .brand svg{width:44px;height:44px;flex-shrink:0}
+  .brand .nama{font-weight:800;color:var(--biru-tua);font-size:1.1rem;letter-spacing:.4px;line-height:1.1}
+  .brand .slogan{font-size:.72rem;color:var(--oranye-tua);font-weight:700;letter-spacing:.3px}
+
+  #menuUtama{position:relative}
+  .menu-utama{display:flex;align-items:center;gap:4px}
+  .menu-utama > li{position:relative}
+  .menu-btn{background:none;border:0;font:inherit;font-weight:600;color:var(--biru-tua);padding:10px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+  .menu-btn:hover{background:var(--biru-muda);color:var(--biru)}
+  .panah{font-size:.75rem;transition:transform .2s}
+  .menu-utama li.buka .panah{transform:rotate(180deg)}
+
+  .dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;background:var(--putih);border-radius:14px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s ease;border:1px solid rgba(10,61,97,.06)}
+  .dropdown a{display:block;padding:10px 14px;border-radius:10px;font-size:.95rem;font-weight:500;color:var(--teks)}
+  .dropdown a:hover{background:var(--biru-muda);color:var(--biru)}
+  .menu-utama li.buka > .dropdown{opacity:1;visibility:visible;transform:none}
+  @media (hover:hover) and (min-width:861px){
+    .menu-utama li:hover > .dropdown{opacity:1;visibility:visible;transform:none}
+  }
+
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:8px;cursor:pointer}
+  .hamburger span{width:24px;height:2px;background:var(--biru-tua);border-radius:2px;transition:.25s}
+  .hamburger.aktif span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.aktif span:nth-child(2){opacity:0}
+  .hamburger.aktif span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
   /* Tombol */
-  .btn{display:inline-block;background:var(--oranye);color:#fff;font-weight:700;padding:13px 28px;border-radius:30px;border:none;cursor:pointer;font-size:1rem;transition:.2s;font-family:inherit}
-  .btn:hover{background:var(--oranye-tua);transform:translateY(-2px)}
-  .btn-outline{display:inline-block;background:transparent;color:#fff;font-weight:700;padding:12px 26px;border-radius:30px;border:2px solid #fff;transition:.2s}
-  .btn-outline:hover{background:#fff;color:var(--biru-tua)}
-  .btn-biru{display:inline-block;background:var(--biru);color:#fff;font-weight:700;padding:12px 24px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;font-size:1rem}
-  .btn-biru:hover{background:var(--biru-tua)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--oranye),var(--oranye-tua));color:#fff;font-weight:700;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit;box-shadow:0 12px 24px -12px rgba(232,115,10,.7);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(232,115,10,.8)}
+  .btn-outline{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);transition:.2s}
+  .btn-outline:hover{background:#fff;color:var(--biru-tua);border-color:#fff}
+  .btn-biru{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--biru),var(--biru-tua));color:#fff;font-weight:700;padding:14px 26px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;font-size:1rem;width:100%;transition:transform .2s,box-shadow .2s}
+  .btn-biru:hover{transform:translateY(-1px);box-shadow:0 12px 24px -12px rgba(11,94,168,.8)}
 
   /* Hero */
-  .hero{background:linear-gradient(135deg,rgba(10,61,97,.92),rgba(15,92,142,.85)),url("hero.jpg") center/cover;color:#fff;padding:80px 0}
-  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px}
-  .hero p{font-size:1.1rem;opacity:.95;margin-bottom:26px}
-  .hero .tombol{display:flex;gap:12px;flex-wrap:wrap}
+  .hero{position:relative;color:#fff;padding:96px 0 120px;background:linear-gradient(120deg,rgba(6,41,74,.94),rgba(11,94,168,.82)),url("hero.jpg") center/cover;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 110%,rgba(255,138,31,.35),transparent 55%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:999px;margin-bottom:20px;border:1px solid rgba(255,255,255,.22)}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;margin-bottom:18px}
+  .hero p.lead{font-size:1.1rem;opacity:.92;margin-bottom:26px;max-width:560px}
+  .pilar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .pilar li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 16px;border-radius:999px;font-size:.92rem;font-weight:600}
+  .pilar li::before{content:"✓ ";color:var(--oranye)}
+  .tombol{display:flex;gap:14px;flex-wrap:wrap}
 
-  /* Kotak lacak di hero */
-  .kartu-lacak{background:var(--putih);color:var(--teks);border-radius:14px;padding:28px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  .kartu-lacak h3{font-size:1.25rem;margin-bottom:4px}
-  .kartu-lacak .ket{color:#55616d;font-size:.92rem;margin-bottom:18px}
+  /* Kartu lacak di hero */
+  .kartu-lacak{background:var(--putih);color:var(--teks);border-radius:24px;padding:34px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+  .kartu-lacak h3{font-size:1.4rem;margin-bottom:6px;color:var(--biru-tua)}
+  .kartu-lacak .ket{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+
+  /* Form */
+  .field{margin-bottom:18px}
+  label{display:block;font-weight:600;margin-bottom:8px;color:var(--biru-tua);font-size:.95rem}
+  input,select,textarea{width:100%;padding:14px 16px;border:1.5px solid #d6dee8;border-radius:12px;font:inherit;background:#fbfcfe;color:var(--teks);transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--biru);box-shadow:0 0 0 4px rgba(11,94,168,.14);background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .error{color:#c0392b;font-size:.85rem;margin-top:6px;min-height:1em}
+  .invalid{border-color:#c0392b !important}
+  .hasil{display:none;margin-top:18px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,var(--biru-muda),#fff);border:1px solid #cfe3f4;color:var(--biru-tua);font-weight:500}
+  .hasil.tampil{display:block}
+  .hasil strong{color:var(--oranye-tua);font-size:1.15rem}
+  .sukses{display:none;background:#e8f8ef;border:1px solid #39b370;color:#1d6b3b;padding:16px 18px;border-radius:14px;margin-bottom:22px;font-weight:600}
 
   /* Kartu & grid */
-  .grid{display:grid;gap:24px}
+  .grid{display:grid;gap:26px}
   .grid-2{grid-template-columns:repeat(2,1fr)}
   .grid-3{grid-template-columns:repeat(3,1fr)}
-  .grid-4{grid-template-columns:repeat(4,1fr)}
-  .kartu{background:var(--putih);border-radius:12px;padding:26px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
-  .kartu ul{padding-left:20px}
-  .kartu li{margin-bottom:8px}
+  .kartu{background:var(--putih);border-radius:var(--radius);padding:30px;border:1px solid rgba(10,61,97,.06);box-shadow:0 10px 30px -18px rgba(6,41,74,.25);transition:transform .3s,box-shadow .3s}
+  .kartu.naik:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
   .sub-tentang{scroll-margin-top:100px}
-  table.data{width:100%;border-collapse:collapse}
-  table.data td{padding:8px 4px;vertical-align:top;border-bottom:1px solid #e5e9ee}
-  table.data td:first-child{font-weight:600;width:38%;color:var(--biru-tua)}
 
   /* Fitur */
   .fitur .kartu{text-align:center}
-  .fitur .ikon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--biru-muda);display:flex;align-items:center;justify-content:center;font-size:1.8rem}
-  .fitur p{color:#55616d}
-
-  /* Form umum */
-  .field{margin-bottom:16px}
-  label{display:block;font-weight:600;margin-bottom:6px;color:var(--biru-tua)}
-  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #c8d1db;border-radius:8px;font:inherit;background:var(--putih);color:var(--teks)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--biru);box-shadow:0 0 0 3px rgba(15,92,142,.15)}
-  textarea{min-height:130px;resize:vertical}
-  .error{color:#c0392b;font-size:.85rem;margin-top:4px;min-height:1em}
-  .invalid{border-color:#c0392b !important}
-  .hasil{display:none;margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--biru-muda);color:var(--biru-tua);font-weight:600}
-  .hasil.tampil{display:block}
-  .sukses{display:none;background:#e6f6ec;border:1px solid #2e9b57;color:#1d6b3b;padding:14px 18px;border-radius:8px;margin-bottom:20px;font-weight:600}
+  .ikon{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:linear-gradient(135deg,var(--biru-muda),#d6e9f8);display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+  .fitur p{color:var(--muted)}
 
   /* Cek ongkir */
-  .ongkir-box{max-width:680px;margin:0 auto;background:var(--putih);padding:32px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
-  .dua-kolom{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ongkir-box{max-width:780px;margin:0 auto;background:var(--putih);padding:40px;border-radius:24px;box-shadow:var(--shadow)}
+  .dua-kolom{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 
-  /* Placeholder & harga */
-  .placeholder{color:#b45309;font-weight:600}
-  .placeholder-hint{font-size:.85rem;color:#6b7785}
+  /* Tentang */
+  .visi-card{background:linear-gradient(135deg,var(--biru),var(--biru-tua));color:#fff;border:0}
+  .visi-card h3{color:#fff}
+  .visi-card p{font-size:1.08rem;opacity:.95}
+  .centang li{position:relative;padding-left:30px;margin-bottom:14px;color:var(--teks)}
+  .centang li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--oranye);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  table.data{width:100%;border-collapse:collapse}
+  table.data td{padding:11px 4px;vertical-align:top;border-bottom:1px solid #edf1f6;font-size:.95rem}
+  table.data td:first-child{font-weight:600;width:38%;color:var(--biru-tua)}
 
   /* Produk */
-  .produk img{border-radius:12px 12px 0 0;width:100%;height:220px;object-fit:cover}
   .produk{padding:0;overflow:hidden}
-  .produk .isi{padding:22px}
-  .harga{font-size:1.4rem;font-weight:800;color:var(--oranye);margin:12px 0 0}
+  .media{position:relative;overflow:hidden}
+  .produk .media img{width:100%;height:250px;object-fit:cover;transition:transform .6s}
+  .produk:hover .media img{transform:scale(1.04)}
+  .badge{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.95);color:var(--biru-tua);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.3)}
+  .produk .isi{padding:28px}
+  .produk .deskripsi{color:var(--muted);margin-bottom:18px}
+  .spek-label{font-weight:700;color:var(--biru-tua);margin-bottom:10px;font-size:.95rem}
+  .harga-box{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--biru-muda);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .harga-box span.label{font-size:.9rem;color:var(--muted);font-weight:600}
+  .harga{font-size:1.35rem;font-weight:800;color:var(--oranye-tua)}
 
   /* Promo */
-  .promo-kosong{text-align:center;font-size:1.3rem;color:var(--biru);padding:40px;background:var(--putih);border:2px dashed var(--biru);border-radius:12px}
+  .promo-card{position:relative;border-left:5px solid var(--oranye)}
+  .promo-card .badge-kecil{display:inline-block;font-size:.75rem;font-weight:700;color:var(--oranye-tua);background:#fff3e6;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .promo-card p{color:var(--muted);margin-bottom:14px}
+  .promo-card .harga{color:var(--biru-tua)}
+  .promo-kosong{text-align:center;font-size:1.25rem;font-weight:600;color:var(--biru);padding:56px 24px;background:var(--putih);border:2px dashed #9cc7ea;border-radius:var(--radius)}
 
   /* Berita */
   .berita{padding:0;overflow:hidden}
-  .berita img{border-radius:12px 12px 0 0;width:100%;height:200px;object-fit:cover}
-  .berita .isi{padding:20px}
-  .berita .tanggal{display:inline-block;font-size:.8rem;color:var(--biru);background:var(--biru-muda);padding:3px 10px;border-radius:20px;margin-bottom:10px;font-weight:600}
-  .lihat-semua{text-align:center;margin-top:30px}
+  .berita .media img{width:100%;height:210px;object-fit:cover;transition:transform .6s}
+  .berita:hover .media img{transform:scale(1.04)}
+  .berita .isi{padding:24px}
+  .berita .tanggal{display:inline-block;font-size:.8rem;color:var(--biru);background:var(--biru-muda);padding:4px 12px;border-radius:999px;margin-bottom:12px;font-weight:700}
+  .berita p{color:var(--muted)}
+  .lihat-semua{text-align:center;margin-top:44px}
 
   /* Kontak */
-  .kontak-band{background:var(--biru-tua);color:#fff;text-align:center;padding:36px 0;border-radius:14px;margin-bottom:40px}
-  .kontak-band p{margin-bottom:18px;opacity:.95}
-  .kontak-band .tombol{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .kontak-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
-  .kontak-grid .info p{margin-bottom:10px}
-  .kontak-grid .info strong{color:var(--biru-tua)}
+  .contact-band{background:linear-gradient(120deg,var(--biru-tua),var(--biru));color:#fff;text-align:center;padding:48px 28px;border-radius:24px;margin-bottom:48px;box-shadow:var(--shadow)}
+  .contact-band h2{color:#fff;font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:10px}
+  .contact-band p{opacity:.92;margin-bottom:24px}
+  .contact-band .tombol{justify-content:center}
+  .kontak-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:stretch}
+  .info-panel{background:var(--biru-muda);border-radius:var(--radius);padding:36px;border:1px solid #d6e9f8}
+  .info-panel .item{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+  .info-panel .item .ikon{width:44px;height:44px;margin:0;font-size:1.2rem;border-radius:12px;flex-shrink:0}
+  .info-panel .item strong{display:block;color:var(--biru-tua)}
+  .info-panel .item span{color:var(--muted);font-size:.95rem}
+  .form-card{background:var(--putih);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);border:1px solid rgba(10,61,97,.06)}
+  .form-card h3{margin-bottom:20px;font-size:1.35rem}
+
+  /* Tombol WhatsApp mengambang */
+  .wa-float{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 14px 28px -10px rgba(37,211,102,.7);z-index:90;transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
 
   /* Footer */
-  footer{background:var(--biru-tua);color:#dbe7f1;padding:50px 0 24px;font-size:.92rem}
-  .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:30px}
-  footer h4{color:#fff;margin-bottom:12px;font-size:1rem}
+  footer{background:var(--biru-tua);color:#b9cde0;padding:64px 0 26px;font-size:.93rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+  footer h4{color:#fff;margin-bottom:16px;font-size:1rem}
+  footer li{margin-bottom:10px}
+  footer a{transition:color .2s}
   footer a:hover{color:#fff}
-  footer li{list-style:none;margin-bottom:8px}
-  footer ul{padding:0}
-  .footer-bawah{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;text-align:center;font-size:.85rem}
+  .footer-bawah{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;text-align:center;font-size:.86rem}
+
+  /* Animasi muncul saat scroll */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.tampil{opacity:1;transform:none}
 
   /* Responsif */
-  @media(max-width:860px){
-    .hamburger{display:block}
-    nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--putih);box-shadow:0 8px 16px rgba(0,0,0,.1);padding:10px 4%}
-    nav.buka{display:block}
-    nav ul{flex-direction:column;align-items:stretch;gap:0}
-    nav a.menu,nav button.menu{width:100%;text-align:left}
-    .dropdown{position:static;box-shadow:none;background:var(--abu);margin:0 0 6px 10px}
-    nav li:hover>.dropdown{display:none}
-    nav li.buka>.dropdown{display:block}
-    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
-    .hero-grid,.kontak-grid{grid-template-columns:1fr}
-    .footer-grid{grid-template-columns:repeat(2,1fr)}
-    section{padding:50px 0}
-    .hero{padding:60px 0}
+  @media(max-width:1024px){
+    .footer-grid{grid-template-columns:1fr 1fr}
   }
-  @media(max-width:520px){
+  @media(max-width:860px){
+    .hamburger{display:flex}
+    #menuUtama{display:none;position:absolute;top:100%;left:0;right:0;background:var(--putih);border-top:1px solid #e6ecf2;box-shadow:0 24px 40px -22px rgba(6,41,74,.35);padding:14px 4% 22px;max-height:calc(100vh - 74px);overflow-y:auto}
+    #menuUtama.terbuka{display:block}
+    .menu-utama{flex-direction:column;align-items:stretch;gap:4px}
+    .menu-btn{width:100%;justify-content:space-between;padding:14px 16px;font-size:1rem}
+    .dropdown{position:static;display:none;box-shadow:none;min-width:0;background:var(--abu);margin:4px 0 10px;padding:6px;border:0;opacity:1;visibility:visible;transform:none}
+    .menu-utama li.buka > .dropdown{display:block}
+    .hero-grid,.kontak-grid{grid-template-columns:1fr}
+    .hero{padding:70px 0 90px}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .section-head{margin-bottom:40px}
+  }
+  @media(max-width:560px){
+    .topbar .container{justify-content:center;text-align:center}
+    .topbar .kanan{justify-content:center;gap:14px;font-size:.8rem}
     .dua-kolom{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr}
-    .topbar .kanan{gap:10px}
+    .kartu-lacak,.ongkir-box,.form-card,.info-panel{padding:24px}
+    .contact-band{padding:36px 22px}
+    .btn,.btn-outline{width:100%}
+    .tombol{flex-direction:column}
+    .brand .slogan{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -181,26 +253,30 @@
 </div>
 
 <!-- HEADER -->
-<header>
-  <div class="container bar">
-    <a href="#beranda" class="brand">
+<header class="site-header" id="header">
+  <div class="container nav-wrap">
+    <a href="#beranda" class="brand" aria-label="PT Bumi Express">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z" fill="#0f5c8e"/>
+        <path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z" fill="#0b5ea8"/>
         <circle cx="32" cy="32" r="12" fill="none" stroke="#fff" stroke-width="2.5"/>
         <path d="M20 32h24M32 20c-6 7-6 17 0 24M32 20c6 7 6 17 0 24" fill="none" stroke="#fff" stroke-width="2"/>
-        <path d="M18 44 46 20" stroke="#f28c28" stroke-width="4" stroke-linecap="round"/>
-        <path d="M38 18h10v10z" fill="#f28c28"/>
+        <path d="M18 44 46 20" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M38 18h10v10z" fill="#ff8a1f"/>
       </svg>
       <div>
         <div class="nama">PT BUMI EXPRESS</div>
         <div class="slogan">Cepat, Aman, Tepat Waktu</div>
       </div>
     </a>
-    <button class="hamburger" id="tombolMenu" aria-label="Buka menu">&#9776;</button>
-    <nav id="menuUtama">
-      <ul>
+
+    <button class="hamburger" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menuUtama" aria-label="Menu utama">
+      <ul class="menu-utama">
         <li>
-          <button class="menu" data-dropdown>Tentang &#9662;</button>
+          <button class="menu-btn" data-dropdown aria-expanded="false">Tentang <span class="panah">&#9662;</span></button>
           <ul class="dropdown">
             <li><a href="#visi">Visi</a></li>
             <li><a href="#misi">Misi</a></li>
@@ -209,20 +285,20 @@
           </ul>
         </li>
         <li>
-          <button class="menu" data-dropdown>Produk &#9662;</button>
+          <button class="menu-btn" data-dropdown aria-expanded="false">Produk <span class="panah">&#9662;</span></button>
           <ul class="dropdown">
             <li><a href="#produk-1">Bumi Reguler</a></li>
             <li><a href="#produk-2">Bumi Kilat</a></li>
           </ul>
         </li>
         <li>
-          <button class="menu" data-dropdown>Promo &#9662;</button>
+          <button class="menu-btn" data-dropdown aria-expanded="false">Promo <span class="panah">&#9662;</span></button>
           <ul class="dropdown">
             <li><a href="#promo">Paket Promo</a></li>
           </ul>
         </li>
-        <li><a class="menu" href="#news">News</a></li>
-        <li><a class="menu" href="#contact">Contact Us</a></li>
+        <li><a class="menu-btn" href="#news">News</a></li>
+        <li><a class="menu-btn" href="#contact">Contact Us</a></li>
       </ul>
     </nav>
   </div>
@@ -231,16 +307,22 @@
 <!-- HERO + LACAK KIRIMAN -->
 <div class="hero" id="beranda">
   <div class="container hero-grid">
-    <div>
+    <div class="hero-teks reveal">
+      <span class="eyebrow">Logistik &amp; Pengiriman Indonesia</span>
       <h1>Kirim Paket Lebih Cepat, Aman, dan Tepat Waktu</h1>
-      <p>Penyedia layanan pengiriman paket dan logistik yang menghubungkan berbagai wilayah di Indonesia.</p>
+      <p class="lead">Penyedia layanan pengiriman paket dan logistik yang menghubungkan berbagai wilayah di Indonesia.</p>
+      <ul class="pilar">
+        <li>Cepat</li>
+        <li>Aman</li>
+        <li>Tepat Waktu</li>
+      </ul>
       <div class="tombol">
         <a href="#ongkir" class="btn">Cek Ongkir</a>
         <a href="#contact" class="btn-outline">Hubungi Kami</a>
       </div>
     </div>
 
-    <div class="kartu-lacak" id="lacak">
+    <div class="kartu-lacak reveal" id="lacak">
       <h3>Lacak Kiriman</h3>
       <p class="ket">Masukkan nomor resi untuk melihat status paket Anda.</p>
       <form id="formLacak" novalidate>
@@ -249,7 +331,7 @@
           <input type="text" id="resi" placeholder="Contoh: BE1234567890">
           <div class="error" id="errResi"></div>
         </div>
-        <button type="submit" class="btn-biru" style="width:100%">Lacak Sekarang</button>
+        <button type="submit" class="btn-biru">Lacak Sekarang</button>
       </form>
       <div class="hasil" id="hasilLacak" role="status"></div>
     </div>
@@ -259,20 +341,22 @@
 <!-- FITUR -->
 <section id="fitur">
   <div class="container">
-    <h2 class="judul">Kenapa Memilih Bumi Express?</h2>
-    <div class="garis"></div>
+    <div class="section-head reveal">
+      <span class="kicker">Keunggulan Kami</span>
+      <h2 class="judul">Kenapa Memilih Bumi Express?</h2>
+    </div>
     <div class="grid grid-3 fitur">
-      <div class="kartu">
+      <div class="kartu naik reveal">
         <div class="ikon">&#128230;</div>
         <h3>Pesan Mudah</h3>
         <p>Pilih layanan yang sesuai kebutuhan, lalu kirim paket Anda dengan proses yang sederhana.</p>
       </div>
-      <div class="kartu">
+      <div class="kartu naik reveal">
         <div class="ikon">&#128205;</div>
         <h3>Lacak Kiriman</h3>
         <p>Pantau status paket Anda melalui nomor resi kapan saja dan di mana saja.</p>
       </div>
-      <div class="kartu">
+      <div class="kartu naik reveal">
         <div class="ikon">&#129518;</div>
         <h3>Cek Ongkir</h3>
         <p>Ketahui perkiraan biaya pengiriman sebelum Anda memutuskan layanan.</p>
@@ -284,10 +368,12 @@
 <!-- CEK ONGKIR -->
 <section id="ongkir" class="abu">
   <div class="container">
-    <h2 class="judul">Cek Estimasi Ongkir</h2>
-    <p class="subjudul">Masukkan berat paket dan pilih layanan untuk melihat perkiraan biaya.</p>
-    <div class="garis"></div>
-    <div class="ongkir-box">
+    <div class="section-head reveal">
+      <span class="kicker">Simulasi Biaya</span>
+      <h2 class="judul">Cek Estimasi Ongkir</h2>
+      <p>Masukkan berat paket dan pilih layanan untuk melihat perkiraan biaya.</p>
+    </div>
+    <div class="ongkir-box reveal">
       <form id="formOngkir" novalidate>
         <div class="dua-kolom">
           <div class="field">
@@ -303,10 +389,10 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="btn-biru" style="width:100%">Hitung Estimasi</button>
+        <button type="submit" class="btn-biru">Hitung Estimasi</button>
       </form>
       <div class="hasil" id="hasilOngkir" role="status"></div>
-      <p class="placeholder-hint" style="margin-top:14px">Estimasi belum termasuk biaya tambahan. Tarif dapat berubah sewaktu-waktu.</p>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:16px">Estimasi belum termasuk biaya tambahan. Tarif dapat berubah sewaktu-waktu.</p>
     </div>
   </div>
 </section>
@@ -314,22 +400,24 @@
 <!-- TENTANG -->
 <section id="tentang">
   <div class="container">
-    <h2 class="judul">Tentang Kami</h2>
-    <div class="garis"></div>
+    <div class="section-head reveal">
+      <span class="kicker">Tentang Kami</span>
+      <h2 class="judul">Mengenal Bumi Express</h2>
+    </div>
     <div class="grid grid-2">
-      <div class="kartu sub-tentang" id="visi">
+      <div class="kartu visi-card sub-tentang reveal" id="visi">
         <h3>Visi</h3>
         <p>Menjadi perusahaan jasa logistik pilihan utama yang terpercaya, cepat, dan handal di seluruh Indonesia.</p>
       </div>
-      <div class="kartu sub-tentang" id="misi">
+      <div class="kartu sub-tentang reveal" id="misi">
         <h3>Misi</h3>
-        <ul>
+        <ul class="centang">
           <li>Menyediakan layanan pengiriman yang cepat, aman, dan tepat waktu.</li>
           <li>Memberikan pelayanan profesional dan berorientasi pada kepuasan pelanggan.</li>
           <li>Memanfaatkan teknologi digital untuk memudahkan pelacakan kiriman oleh pelanggan.</li>
         </ul>
       </div>
-      <div class="kartu sub-tentang" id="profil-pemilik">
+      <div class="kartu sub-tentang reveal" id="profil-pemilik">
         <h3>Profil Pemilik</h3>
         <table class="data">
           <tr><td>Nama</td><td>Metty Kusuma Wardhani</td></tr>
@@ -341,7 +429,7 @@
           <tr><td>Email</td><td>mettywardhani68@gmail.com</td></tr>
         </table>
       </div>
-      <div class="kartu sub-tentang" id="profil-perusahaan">
+      <div class="kartu sub-tentang reveal" id="profil-perusahaan">
         <h3>Profil Perusahaan</h3>
         <table class="data">
           <tr><td>Nama</td><td>PT Bumi Express</td></tr>
@@ -362,37 +450,51 @@
 <!-- PRODUK -->
 <section id="produk" class="abu">
   <div class="container">
-    <h2 class="judul">Layanan Kami</h2>
-    <div class="garis"></div>
+    <div class="section-head reveal">
+      <span class="kicker">Layanan Kami</span>
+      <h2 class="judul">Pilih Layanan Sesuai Kebutuhan</h2>
+    </div>
     <div class="grid grid-2">
-      <article class="kartu produk" id="produk-1">
-        <img src="reguler.jpg" alt="Tumpukan kardus paket di gudang untuk layanan Bumi Reguler" loading="lazy">
+      <article class="kartu produk naik reveal" id="produk-1">
+        <div class="media">
+          <img src="reguler.jpg" alt="Tumpukan kardus paket di gudang untuk layanan Bumi Reguler" loading="lazy">
+          <span class="badge">Hemat</span>
+        </div>
         <div class="isi">
           <h3>Bumi Reguler</h3>
-          <p>Layanan pengiriman hemat untuk paket harian dengan waktu yang tetap terjaga.</p>
-          <p><strong>Spesifikasi:</strong></p>
-          <ul>
+          <p class="deskripsi">Layanan pengiriman hemat untuk paket harian dengan waktu yang tetap terjaga.</p>
+          <p class="spek-label">Spesifikasi</p>
+          <ul class="centang">
             <li>Estimasi pengiriman 2–4 hari kerja</li>
             <li>Berat maksimal 30 kg per paket</li>
             <li>Jangkauan seluruh kota dan kabupaten di Indonesia</li>
             <li>Nomor resi dan pelacakan online</li>
           </ul>
-          <p class="harga">Mulai Rp 12.000 / kg</p>
+          <div class="harga-box">
+            <span class="label">Mulai dari</span>
+            <span class="harga">Rp 12.000 / kg</span>
+          </div>
         </div>
       </article>
-      <article class="kartu produk" id="produk-2">
-        <img src="kilat.jpg" alt="Kurir motor membawa paket untuk layanan Bumi Kilat" loading="lazy">
+      <article class="kartu produk naik reveal" id="produk-2">
+        <div class="media">
+          <img src="kilat.jpg" alt="Kurir motor membawa paket untuk layanan Bumi Kilat" loading="lazy">
+          <span class="badge">Express</span>
+        </div>
         <div class="isi">
           <h3>Bumi Kilat</h3>
-          <p>Layanan pengiriman express untuk paket yang harus sampai lebih cepat.</p>
-          <p><strong>Spesifikasi:</strong></p>
-          <ul>
+          <p class="deskripsi">Layanan pengiriman express untuk paket yang harus sampai lebih cepat.</p>
+          <p class="spek-label">Spesifikasi</p>
+          <ul class="centang">
             <li>Estimasi pengiriman 1 hari kerja (wilayah Jawa)</li>
             <li>Berat maksimal 20 kg per paket</li>
             <li>Jangkauan kota besar dan wilayah terpilih</li>
             <li>Asuransi dasar untuk setiap paket</li>
           </ul>
-          <p class="harga">Mulai Rp 25.000 / kg</p>
+          <div class="harga-box">
+            <span class="label">Mulai dari</span>
+            <span class="harga">Rp 25.000 / kg</span>
+          </div>
         </div>
       </article>
     </div>
@@ -402,8 +504,10 @@
 <!-- PROMO -->
 <section id="promo">
   <div class="container">
-    <h2 class="judul">Paket Promo</h2>
-    <div class="garis"></div>
+    <div class="section-head reveal">
+      <span class="kicker">Penawaran Spesial</span>
+      <h2 class="judul">Paket Promo</h2>
+    </div>
     <div id="daftarPromo"></div>
   </div>
 </section>
@@ -411,27 +515,35 @@
 <!-- NEWS -->
 <section id="news" class="abu">
   <div class="container">
-    <h2 class="judul">News &amp; Events</h2>
-    <div class="garis"></div>
+    <div class="section-head reveal">
+      <span class="kicker">Kabar Terbaru</span>
+      <h2 class="judul">News &amp; Events</h2>
+    </div>
     <div class="grid grid-3">
-      <article class="kartu berita">
-        <img src="berita-akhir-tahun.jpg" alt="Paket hadiah natal dan tahun baru" loading="lazy">
+      <article class="kartu berita naik reveal">
+        <div class="media">
+          <img src="berita-akhir-tahun.jpg" alt="Paket hadiah natal dan tahun baru" loading="lazy">
+        </div>
         <div class="isi">
           <span class="tanggal">5 Desember 2026</span>
           <h3>Bumi Express Siap Layani Pengiriman Akhir Tahun</h3>
           <p>Kami menambah kapasitas pengiriman untuk menyambut libur akhir tahun agar paket pelanggan tetap sampai tepat waktu.</p>
         </div>
       </article>
-      <article class="kartu berita">
-        <img src="berita-tips-packing.jpg" alt="Kardus dan bubble wrap untuk mengemas paket" loading="lazy">
+      <article class="kartu berita naik reveal">
+        <div class="media">
+          <img src="berita-tips-packing.jpg" alt="Kardus dan bubble wrap untuk mengemas paket" loading="lazy">
+        </div>
         <div class="isi">
           <span class="tanggal">28 November 2026</span>
           <h3>Tips Mengemas Paket Agar Aman Sampai Tujuan</h3>
           <p>Gunakan kardus yang kuat, beri bantalan di dalam, dan tulis alamat dengan jelas agar paket terhindar dari kerusakan.</p>
         </div>
       </article>
-      <article class="kartu berita">
-        <img src="berita-lacak.jpg" alt="Kurir memegang paket dengan label QR code dan barcode" loading="lazy">
+      <article class="kartu berita naik reveal">
+        <div class="media">
+          <img src="berita-lacak.jpg" alt="Kurir memegang paket dengan label QR code dan barcode" loading="lazy">
+        </div>
         <div class="isi">
           <span class="tanggal">15 November 2026</span>
           <h3>Kini Lacak Kiriman Lebih Mudah</h3>
@@ -439,8 +551,8 @@
         </div>
       </article>
     </div>
-    <div class="lihat-semua">
-      <a href="#news" class="btn-biru">Lihat Semua Berita</a>
+    <div class="lihat-semua reveal">
+      <a href="#news" class="btn-biru" style="width:auto">Lihat Semua Berita</a>
     </div>
   </div>
 </section>
@@ -448,8 +560,8 @@
 <!-- CONTACT US -->
 <section id="contact">
   <div class="container">
-    <div class="kontak-band">
-      <h2 style="color:#fff;margin-bottom:10px">Butuh Bantuan?</h2>
+    <div class="contact-band reveal">
+      <h2>Butuh Bantuan?</h2>
       <p>Hubungi kami untuk segala pertanyaan Anda.</p>
       <div class="tombol">
         <a href="tel:+6281122334455" class="btn">Telepon 0811-2233-4455</a>
@@ -458,40 +570,53 @@
     </div>
 
     <div class="kontak-grid">
-      <div class="info">
-        <h3>Kontak Kami</h3>
-        <p><strong>PT Bumi Express</strong></p>
-        <p>Jl. Jenderal Sudirman No. 88, Yogyakarta</p>
-        <p>Telp: 0811-2233-4455</p>
-        <p>Email: support@bumiexpress.co.id</p>
-        <p>Instagram: @bumiexpress</p>
+      <div class="info-panel reveal">
+        <h3 style="margin-bottom:24px">Kontak Kami</h3>
+        <div class="item">
+          <div class="ikon">&#128205;</div>
+          <div><strong>Alamat</strong><span>PT Bumi Express, Jl. Jenderal Sudirman No. 88, Yogyakarta</span></div>
+        </div>
+        <div class="item">
+          <div class="ikon">&#128222;</div>
+          <div><strong>Telepon</strong><span>0811-2233-4455</span></div>
+        </div>
+        <div class="item">
+          <div class="ikon">&#9993;</div>
+          <div><strong>Email</strong><span>support@bumiexpress.co.id</span></div>
+        </div>
+        <div class="item">
+          <div class="ikon">&#128247;</div>
+          <div><strong>Instagram</strong><span>@bumiexpress</span></div>
+        </div>
       </div>
 
-      <form id="formKontak" novalidate>
+      <div class="form-card reveal">
         <h3>Kirim Pesan</h3>
-        <div class="sukses" id="pesanSukses" role="status" style="margin-top:14px">Terima kasih! Pesan Anda berhasil dikirim. Kami akan segera menghubungi Anda.</div>
-        <div class="field">
-          <label for="nama">Nama Lengkap</label>
-          <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda">
-          <div class="error" id="errNama"></div>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="nama@email.com">
-          <div class="error" id="errEmail"></div>
-        </div>
-        <div class="field">
-          <label for="telp">No. Telepon</label>
-          <input type="tel" id="telp" name="telp" placeholder="08xxxxxxxxxx">
-          <div class="error" id="errTelp"></div>
-        </div>
-        <div class="field">
-          <label for="pesan">Pesan</label>
-          <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..."></textarea>
-          <div class="error" id="errPesan"></div>
-        </div>
-        <button type="submit" class="btn-biru">Kirim Pesan</button>
-      </form>
+        <form id="formKontak" novalidate>
+          <div class="sukses" id="pesanSukses" role="status">Terima kasih! Pesan Anda berhasil dikirim. Kami akan segera menghubungi Anda.</div>
+          <div class="field">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda">
+            <div class="error" id="errNama"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com">
+            <div class="error" id="errEmail"></div>
+          </div>
+          <div class="field">
+            <label for="telp">No. Telepon</label>
+            <input type="tel" id="telp" name="telp" placeholder="08xxxxxxxxxx">
+            <div class="error" id="errTelp"></div>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..."></textarea>
+            <div class="error" id="errPesan"></div>
+          </div>
+          <button type="submit" class="btn-biru">Kirim Pesan</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -536,22 +661,54 @@
   </div>
 </footer>
 
+<a href="https://wa.me/6281122334455" class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp">&#128172;</a>
+
 <script>
-  // ---------- Navigasi mobile & dropdown ----------
+  document.documentElement.classList.add('js');
+
+  // ---------- Header & navigasi ----------
+  const header = document.getElementById('header');
+  const tombolMenu = document.getElementById('tombolMenu');
   const nav = document.getElementById('menuUtama');
-  document.getElementById('tombolMenu').addEventListener('click', () => nav.classList.toggle('buka'));
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scroll', window.scrollY > 10);
+  }, { passive: true });
+
+  function tutupMenuMobile() {
+    nav.classList.remove('terbuka');
+    tombolMenu.classList.remove('aktif');
+    tombolMenu.setAttribute('aria-expanded', 'false');
+  }
+
+  tombolMenu.addEventListener('click', e => {
+    e.stopPropagation();
+    const buka = nav.classList.toggle('terbuka');
+    tombolMenu.classList.toggle('aktif', buka);
+    tombolMenu.setAttribute('aria-expanded', buka);
+  });
 
   document.querySelectorAll('[data-dropdown]').forEach(btn => {
     btn.addEventListener('click', e => {
+      e.stopPropagation();
       const li = btn.parentElement;
       const sudahBuka = li.classList.contains('buka');
-      document.querySelectorAll('nav li.buka').forEach(x => x.classList.remove('buka'));
-      if (!sudahBuka) li.classList.add('buka');
-      e.stopPropagation();
+      document.querySelectorAll('.menu-utama li.buka').forEach(x => x.classList.remove('buka'));
+      document.querySelectorAll('[data-dropdown]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (!sudahBuka) {
+        li.classList.add('buka');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
-  document.addEventListener('click', () => document.querySelectorAll('nav li.buka').forEach(x => x.classList.remove('buka')));
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('buka')));
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.menu-utama li.buka').forEach(x => x.classList.remove('buka'));
+  });
+
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a')) tutupMenuMobile();
+  });
 
   // ---------- Data promo ----------
   // Tambah atau hapus data di array ini. Jika kosong, akan tampil "Promo akan segera hadir".
@@ -574,7 +731,12 @@
   } else {
     wadahPromo.className = 'grid grid-2';
     wadahPromo.innerHTML = dataPromo.map(p =>
-      '<div class="kartu"><h3>' + p.judul + '</h3><p>' + p.deskripsi + '</p><p class="harga">' + p.harga + '</p></div>'
+      '<div class="kartu promo-card naik reveal">' +
+        '<span class="badge-kecil">Promo</span>' +
+        '<h3>' + p.judul + '</h3>' +
+        '<p>' + p.deskripsi + '</p>' +
+        '<p class="harga">' + p.harga + '</p>' +
+      '</div>'
     ).join('');
   }
 
@@ -662,6 +824,22 @@
       pesanSukses.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
+
+  // ---------- Animasi muncul saat di-scroll ----------
+  const elemenReveal = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const pengamat = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('tampil');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    elemenReveal.forEach(el => pengamat.observe(el));
+  } else {
+    elemenReveal.forEach(el => el.classList.add('tampil'));
+  }
 
   document.getElementById('tahun').textContent = new Date().getFullYear();
 </script>
